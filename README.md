@@ -93,6 +93,23 @@ python reproduction/scripts/make_figure.py
 ```
 aggregate the logs into `reproduction/tables/summary.csv` and `figures/results.png`.
 
+## Common evaluation interface
+`eval_protocol.py` runs the frozen official RareCLIP inference code on any folder of query images:
+```
+python eval_protocol.py --ref_dir <ref folder> --query_dir <query folder> --out_dir <out folder> \
+    --category <name> --shots 1 --seed 0 --device cuda:0 --img_size 518
+```
+RareCLIP is an **online zero-shot** method: `--ref_dir`, `--shots` and `--category` are accepted for a common interface and ignored (no reference image is used, the text prompts are fixed). The score of an image depends on the images seen before it, so the stream order is fixed by `--seed` alone (sorted names, then a seeded shuffle); labels are never used. `--weights {mvtec,visa}` picks the released projection weights (default `mvtec`; use `visa` when you evaluate on MVTec AD). The official code is expected in `./code` (`--code` or `RARECLIP_CODE` to change it); the OpenAI CLIP checkpoint goes to `cache/`.
+
+Output listing:
+```
+out/
+├── scores.csv      filename,image_score   (higher = more anomalous)
+├── maps/<stem>.npy float16 anomaly map, 518x518, higher = more anomalous
+└── run_info.json   method, official repo + commit, checkpoint SHA-256, image size, shots, seed, torch/cuda versions, wall-clock time
+```
+Pixel maps: **yes**. Tests: `python tests/smoke_test.py --mvtec dataset/mvtec` (1 category, 2 reference images, 10 queries, finite scores, anomalous > normal on average, same seed twice gives identical scores); the committed log is [logs/smoke_test.log](logs/smoke_test.log).
+
 ## Citation:
 If you found RareCLIP useful, please cite the original paper (this repository only reproduces it):
 ```
