@@ -1,0 +1,3 @@
+f736ee210cefe04d34646bb5d5ed950005a879bfbf37debf2b09aef774825cd4  weights/mvtec_pretrained.pth
+a5e77844052a20fea145b4188e0c2b09ee086aca6c9992b3c6b102e2d655d59d  weights/visa_pretrained.pth
+3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02  ViT-L-14-336px.pt (OpenAI CLIP, placed in cache/)
