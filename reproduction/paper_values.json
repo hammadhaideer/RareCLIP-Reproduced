@@ -1,0 +1,7 @@
+{
+  "source": "He, Cao, Peng, Xie. RareCLIP: Rarity-aware Online Zero-shot Industrial Anomaly Detection. ICCV 2025, pp. 24478-24487. Table 1, row 'RareCLIP' (online mode); mean +- std over 5 runs. All values in %.",
+  "zeroshot_table1": {
+    "mvtec": {"I-AUROC": [98.2, 0.2], "I-F1max": [97.6, 0.1], "I-AP": [99.3, 0.1], "P-AUROC": [97.7, 0.2], "P-F1max": [64.1, 0.7], "P-AP": [66.1, 1.0], "PRO": [93.5, 0.1]},
+    "visa":  {"I-AUROC": [94.4, 0.3], "I-F1max": [90.8, 0.4], "I-AP": [95.3, 0.2], "P-AUROC": [98.8, 0.0], "P-F1max": [50.9, 0.3], "P-AP": [47.5, 0.3], "PRO": [93.5, 0.1]}
+  }
+}
