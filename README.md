@@ -1,0 +1,91 @@
+# RareCLIP-Reproduced: RareCLIP: Rarity-aware Online Zero-shot Industrial Anomaly Detection
+
+**Reproduction** of the paper [RareCLIP: Rarity-aware Online Zero-shot Industrial Anomaly Detection](https://openaccess.thecvf.com/content/ICCV2025/html/He_RareCLIP_Rarity-aware_Online_Zero-shot_Industrial_Anomaly_Detection_ICCV_2025_paper.html) (ICCV 2025, pp. 24478-24487). This is **not** the official implementation. Official code: [hjf02/RareCLIP](https://github.com/hjf02/RareCLIP).
+
+**No authors' code or weights are stored here.** The official repository has no licence file, so its code and weights cannot be redistributed. This repository contains only the reproduction layer (`reproduction/`: launcher, scripts, logs, tables, report). [reproduction/scripts/fetch_upstream.sh](reproduction/scripts/fetch_upstream.sh) downloads the official code at the exact commit used (`a8e6d46ee2612a0edbf48c3b88e9998497e2b422`).
+
+> This repository was previously a workspace for a WinCLIP reproduction; that work remains in the git history before the "Repurpose repository" commit.
+
+## Introduction
+RareCLIP is an online zero-shot detector on top of a frozen CLIP ViT-L/14@336px. Images are processed one at a time; a memory bank of prototype patch features, built from the images seen so far, yields a rarity score for every incoming patch (nearest neighbours in the bank), which is combined with text-prompt scores from a small trained linear projection. Weights trained on one industrial dataset are applied to the other without further training.
+
+In this reproduction only the evaluation protocol is re-run: the authors' released projection weights are evaluated, nothing is re-trained. Status: @@STATUS@@
+
+![](figures/results.png)
+
+## Reproduction results (paper vs reproduced)
+@@SUMMARY@@
+
+Run records, per-run values and every deviation from the paper's setup are in [reproduction/REPRODUCTION.md](reproduction/REPRODUCTION.md).
+
+## Running RareCLIP (reproduced)
+
+### Environment Installation
+Clone this repository and fetch the official code (pinned commit):
+```
+git clone https://github.com/hammadhaideer/RareCLIP-Reproduced.git
+cd RareCLIP-Reproduced
+bash reproduction/scripts/fetch_upstream.sh code
+```
+
+Install the required packages (the authors pin torch 1.13.1; the versions used here are newer and listed in [reproduction/provenance/pip_freeze.txt](reproduction/provenance/pip_freeze.txt)):
+```
+pip install -r reproduction/requirements.txt
+```
+
+### Prepare pretrained checkpoints
+The authors' projection weights (`mvtec_pretrained.pth`, `visa_pretrained.pth`) are in the official repository's `weights/` directory and arrive with the fetch script above; SHA-256 in [reproduction/provenance/checkpoints.sha256](reproduction/provenance/checkpoints.sha256). The OpenAI CLIP `ViT-L-14-336px.pt` goes to `cache/` (SHA-256 `3035c92b350959924f9f00213499208652fc7ea050643e8b385c2dac08641f02`, download link in the official code's `open_clip/pretrained.py`).
+
+### Prepare data
+
+#### MVTec AD
+- Download and extract [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad)
+
+#### VisA
+- Download and extract [VisA](https://amazon-visual-anomaly.s3.us-west-2.amazonaws.com/VisA_20220922.tar) with the official `split_csv/1cls.csv` ([instructions](https://github.com/amazon-science/spot-diff?tab=readme-ov-file#data-preparation))
+
+Then run
+```
+bash reproduction/scripts/prepare_data.sh /path/MVTec-AD /path/VisA dataset
+```
+
+#### Data format
+The prepared data format should be as follows (the authors' code reads `../dataset/<name>` relative to `code/`)
+```
+dataset
+├── mvtec
+    ├── bottle
+    ├── cable
+    ├── ...
+├── visa
+    ├── candle
+    ├── capsules
+    ├── ...
+    ├── split_csv
+```
+
+### Run the test script
+```
+bash test.sh
+```
+Protocol of the authors' `test.sh`: MVTec AD with the VisA-trained weights and VisA with the MVTec-trained weights, online zero-shot, seeds 0 to 4 (the seed fixes the order of the test stream). A quick check of the installation (MVTec AD, seed 0 only) is `SMOKE=1 bash test.sh`. Afterwards
+```
+python reproduction/scripts/parse_logs.py
+python reproduction/scripts/make_figure.py
+```
+aggregate the logs into `reproduction/tables/summary.csv` and `figures/results.png`.
+
+## Citation:
+If you found RareCLIP useful, please cite the original paper (this repository only reproduces it):
+```
+@inproceedings{he2025RareCLIP,
+  title={RareCLIP: Rarity-aware Online Zero-shot Industrial Anomaly Detection},
+  author={He, Jianfang and Cao, Min and Peng, Silong and Xie, Qiong},
+  booktitle={Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pages={24478-24487},
+  year={2025}
+}
+```
+
+## Acknowledgement
+All credit for the method, code and weights goes to the authors of RareCLIP ([hjf02/RareCLIP](https://github.com/hjf02/RareCLIP)). The README structure follows [UniVAD](https://github.com/FantasticGNU/UniVAD).
