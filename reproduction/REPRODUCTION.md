@@ -20,7 +20,7 @@ See [tables/summary.csv](tables/summary.csv); the same table is in the README. E
 
 ## What I learned
 - The paper's numbers are reproducible to within rounding with the released weights; the seed only changes the order of the online stream, which moves category-level results more than dataset means. E.g. MVTec AD `screw` image AUROC ranges 86.21-90.43 over the five seeds while the dataset mean image AUROC varies only 0.26 (std).
-- The hardest categories are the same ones the memory-bank scoring struggles with: MVTec AD `screw` (seed 0: image AUROC 88.5, the lowest of the 15) and VisA `macaroni2` (image AUROC 76.6-79.1 across seeds).
+- The weakest categories in these runs are: MVTec AD `screw` (seed 0: image AUROC 88.5, the lowest of the 15) and VisA `macaroni2` (image AUROC 76.6-79.1 across seeds).
 - The reported dataset means are means of per-category values already multiplied by 100 and rounded to two decimals by the authors' code (`test.py`), so the tables here carry that rounding.
 
 ## Limitations I observed
