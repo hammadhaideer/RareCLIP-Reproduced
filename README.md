@@ -9,12 +9,12 @@
 ## Introduction
 RareCLIP is an online zero-shot detector on top of a frozen CLIP ViT-L/14@336px. Images are processed one at a time; a memory bank of prototype patch features, built from the images seen so far, yields a rarity score for every incoming patch (nearest neighbours in the bank), which is combined with text-prompt scores from a small trained linear projection. Weights trained on one industrial dataset are applied to the other without further training.
 
-In this reproduction only the evaluation protocol is re-run: the authors' released projection weights are evaluated, nothing is re-trained. Status: @@STATUS@@
+In this reproduction only the evaluation protocol is re-run: the authors' released projection weights are evaluated, nothing is re-trained. Status: **in progress** - the full re-run is under way on a GPU server; results, figure and report are added step by step as runs finish.
 
 ![](figures/results.png)
 
 ## Reproduction results (paper vs reproduced)
-@@SUMMARY@@
+_Pending: the table is filled in from the re-run logs once all runs are finished. No number is shown until it comes from a run._
 
 Run records, per-run values and every deviation from the paper's setup are in [reproduction/REPRODUCTION.md](reproduction/REPRODUCTION.md).
 
