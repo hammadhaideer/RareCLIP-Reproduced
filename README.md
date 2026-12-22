@@ -9,12 +9,30 @@
 ## Introduction
 RareCLIP is an online zero-shot detector on top of a frozen CLIP ViT-L/14@336px. Images are processed one at a time; a memory bank of prototype patch features, built from the images seen so far, yields a rarity score for every incoming patch (nearest neighbours in the bank), which is combined with text-prompt scores from a small trained linear projection. Weights trained on one industrial dataset are applied to the other without further training.
 
-In this reproduction only the evaluation protocol is re-run: the authors' released projection weights are evaluated, nothing is re-trained. Status: **in progress** - the full re-run is under way on a GPU server; results, figure and report are added step by step as runs finish.
+In this reproduction only the evaluation protocol is re-run: the authors' released projection weights are evaluated, nothing is re-trained. Status: **reproduced.** All 14 headline values of Table 1 (RareCLIP rows, MVTec AD and VisA) are matched within 0.07 points, using the authors' released weights and the authors' evaluation code.
 
 ![](figures/results.png)
 
 ## Reproduction results (paper vs reproduced)
-_Pending: the table is filled in from the re-run logs once all runs are finished. No number is shown until it comes from a run._
+Paper values: Table 1 of the ICCV 2025 paper, row "RareCLIP" (online). Reproduced: mean ± sample std over seeds 0-4 of the authors' `test.sh` protocol; all values in %.
+
+| Dataset | Metric | Paper (mean ± std, 5 runs) | Reproduced (mean ± std, seeds 0-4) | Diff |
+|---|---|---|---|---|
+| MVTec AD | I-AUROC | 98.2 ± 0.2 | 98.18 ± 0.26 | -0.02 |
+| MVTec AD | I-F1max | 97.6 ± 0.1 | 97.61 ± 0.1 | +0.01 |
+| MVTec AD | I-AP | 99.3 ± 0.1 | 99.3 ± 0.1 | -0.00 |
+| MVTec AD | P-AUROC | 97.7 ± 0.2 | 97.7 ± 0.24 | +0.00 |
+| MVTec AD | P-F1max | 64.1 ± 0.7 | 64.13 ± 0.74 | +0.03 |
+| MVTec AD | P-AP | 66.1 ± 1.0 | 66.13 ± 1.13 | +0.03 |
+| MVTec AD | PRO | 93.5 ± 0.1 | 93.53 ± 0.16 | +0.03 |
+| VisA | I-AUROC | 94.4 ± 0.3 | 94.39 ± 0.34 | -0.01 |
+| VisA | I-F1max | 90.8 ± 0.4 | 90.87 ± 0.48 | +0.07 |
+| VisA | I-AP | 95.3 ± 0.2 | 95.31 ± 0.18 | +0.01 |
+| VisA | P-AUROC | 98.8 ± 0.0 | 98.79 ± 0.02 | -0.01 |
+| VisA | P-F1max | 50.9 ± 0.3 | 50.92 ± 0.42 | +0.02 |
+| VisA | P-AP | 47.5 ± 0.3 | 47.48 ± 0.37 | -0.02 |
+| VisA | PRO | 93.5 ± 0.1 | 93.51 ± 0.17 | +0.01 |
+
 
 Run records, per-run values and every deviation from the paper's setup are in [reproduction/REPRODUCTION.md](reproduction/REPRODUCTION.md).
 
