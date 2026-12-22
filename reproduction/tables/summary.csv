@@ -1,0 +1,15 @@
+setting,dataset,metric,n_runs,mine,std,paper,paper_std,diff
+0-shot,mvtec,I-AUROC,1,98.47,,98.2,0.2,0.27
+0-shot,mvtec,I-F1max,1,97.72,,97.6,0.1,0.12
+0-shot,mvtec,I-AP,1,99.26,,99.3,0.1,-0.04
+0-shot,mvtec,P-AUROC,1,97.87,,97.7,0.2,0.17
+0-shot,mvtec,P-F1max,1,64.48,,64.1,0.7,0.38
+0-shot,mvtec,P-AP,1,66.89,,66.1,1.0,0.79
+0-shot,mvtec,PRO,1,93.52,,93.5,0.1,0.02
+0-shot,visa,I-AUROC,1,94.33,,94.4,0.3,-0.07
+0-shot,visa,I-F1max,1,90.67,,90.8,0.4,-0.13
+0-shot,visa,I-AP,1,95.39,,95.3,0.2,0.09
+0-shot,visa,P-AUROC,1,98.8,,98.8,0.0,0.0
+0-shot,visa,P-F1max,1,50.93,,50.9,0.3,0.03
+0-shot,visa,P-AP,1,47.34,,47.5,0.3,-0.16
+0-shot,visa,PRO,1,93.4,,93.5,0.1,-0.1

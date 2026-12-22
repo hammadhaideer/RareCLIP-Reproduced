@@ -1,0 +1,275 @@
+{
+ "mvtec": {
+  "0": {
+   "mean": {
+    "auroc_px": 97.87,
+    "f1_px": 64.48,
+    "ap_px": 66.89,
+    "aupro": 93.52,
+    "auroc_sp": 98.47,
+    "f1_sp": 97.72,
+    "ap_sp": 99.26
+   },
+   "categories": {
+    "bottle": {
+     "auroc_px": 98.25,
+     "f1_px": 77.52,
+     "ap_px": 82.87,
+     "aupro": 95.5,
+     "auroc_sp": 99.52,
+     "f1_sp": 98.44,
+     "ap_sp": 99.85
+    },
+    "cable": {
+     "auroc_px": 96.98,
+     "f1_px": 57.69,
+     "ap_px": 57.58,
+     "aupro": 86.57,
+     "auroc_sp": 98.69,
+     "f1_sp": 97.24,
+     "ap_sp": 99.31
+    },
+    "capsule": {
+     "auroc_px": 98.62,
+     "f1_px": 47.44,
+     "ap_px": 47.95,
+     "aupro": 96.43,
+     "auroc_sp": 97.93,
+     "f1_sp": 97.76,
+     "ap_sp": 99.55
+    },
+    "carpet": {
+     "auroc_px": 99.52,
+     "f1_px": 75.56,
+     "ap_px": 80.61,
+     "aupro": 98.42,
+     "auroc_sp": 100.0,
+     "f1_sp": 100.0,
+     "ap_sp": 100.0
+    },
+    "grid": {
+     "auroc_px": 98.01,
+     "f1_px": 49.12,
+     "ap_px": 44.18,
+     "aupro": 93.14,
+     "auroc_sp": 99.33,
+     "f1_sp": 98.21,
+     "ap_sp": 99.77
+    },
+    "hazelnut": {
+     "auroc_px": 99.46,
+     "f1_px": 79.51,
+     "ap_px": 84.3,
+     "aupro": 94.61,
+     "auroc_sp": 98.57,
+     "f1_sp": 97.06,
+     "ap_sp": 99.33
+    },
+    "leather": {
+     "auroc_px": 99.72,
+     "f1_px": 65.44,
+     "ap_px": 68.38,
+     "aupro": 99.13,
+     "auroc_sp": 100.0,
+     "f1_sp": 100.0,
+     "ap_sp": 100.0
+    },
+    "metal_nut": {
+     "auroc_px": 94.71,
+     "f1_px": 65.87,
+     "ap_px": 69.52,
+     "aupro": 91.97,
+     "auroc_sp": 99.02,
+     "f1_sp": 97.33,
+     "ap_sp": 99.78
+    },
+    "pill": {
+     "auroc_px": 98.48,
+     "f1_px": 69.71,
+     "ap_px": 78.68,
+     "aupro": 97.95,
+     "auroc_sp": 97.74,
+     "f1_sp": 97.14,
+     "ap_sp": 99.6
+    },
+    "screw": {
+     "auroc_px": 98.66,
+     "f1_px": 36.46,
+     "ap_px": 28.39,
+     "aupro": 93.96,
+     "auroc_sp": 88.48,
+     "f1_sp": 91.94,
+     "ap_sp": 93.06
+    },
+    "tile": {
+     "auroc_px": 97.73,
+     "f1_px": 75.47,
+     "ap_px": 80.55,
+     "aupro": 95.07,
+     "auroc_sp": 99.93,
+     "f1_sp": 99.41,
+     "ap_sp": 99.97
+    },
+    "toothbrush": {
+     "auroc_px": 99.32,
+     "f1_px": 71.4,
+     "ap_px": 73.27,
+     "aupro": 94.88,
+     "auroc_sp": 99.72,
+     "f1_sp": 98.36,
+     "ap_sp": 99.89
+    },
+    "transistor": {
+     "auroc_px": 92.19,
+     "f1_px": 56.95,
+     "ap_px": 59.93,
+     "aupro": 73.87,
+     "auroc_sp": 99.33,
+     "f1_sp": 96.3,
+     "ap_sp": 99.12
+    },
+    "wood": {
+     "auroc_px": 97.71,
+     "f1_px": 71.41,
+     "ap_px": 78.16,
+     "aupro": 96.39,
+     "auroc_sp": 99.21,
+     "f1_sp": 98.33,
+     "ap_sp": 99.75
+    },
+    "zipper": {
+     "auroc_px": 98.6,
+     "f1_px": 67.56,
+     "ap_px": 68.94,
+     "aupro": 94.93,
+     "auroc_sp": 99.61,
+     "f1_sp": 98.35,
+     "ap_sp": 99.9
+    }
+   }
+  }
+ },
+ "visa": {
+  "0": {
+   "mean": {
+    "auroc_px": 98.8,
+    "f1_px": 50.93,
+    "ap_px": 47.34,
+    "aupro": 93.4,
+    "auroc_sp": 94.33,
+    "f1_sp": 90.67,
+    "ap_sp": 95.39
+   },
+   "categories": {
+    "candle": {
+     "auroc_px": 99.4,
+     "f1_px": 42.09,
+     "ap_px": 32.16,
+     "aupro": 95.92,
+     "auroc_sp": 97.36,
+     "f1_sp": 90.82,
+     "ap_sp": 97.48
+    },
+    "capsules": {
+     "auroc_px": 98.3,
+     "f1_px": 53.61,
+     "ap_px": 48.54,
+     "aupro": 93.66,
+     "auroc_sp": 92.37,
+     "f1_sp": 88.67,
+     "ap_sp": 95.76
+    },
+    "cashew": {
+     "auroc_px": 99.71,
+     "f1_px": 75.33,
+     "ap_px": 79.22,
+     "aupro": 96.07,
+     "auroc_sp": 96.62,
+     "f1_sp": 93.72,
+     "ap_sp": 98.09
+    },
+    "chewinggum": {
+     "auroc_px": 99.61,
+     "f1_px": 72.59,
+     "ap_px": 71.04,
+     "aupro": 94.47,
+     "auroc_sp": 97.8,
+     "f1_sp": 95.92,
+     "ap_sp": 99.04
+    },
+    "fryum": {
+     "auroc_px": 97.16,
+     "f1_px": 49.92,
+     "ap_px": 42.84,
+     "aupro": 93.81,
+     "auroc_sp": 97.74,
+     "f1_sp": 96.48,
+     "ap_sp": 98.92
+    },
+    "macaroni1": {
+     "auroc_px": 99.7,
+     "f1_px": 24.08,
+     "ap_px": 17.5,
+     "aupro": 98.17,
+     "auroc_sp": 94.75,
+     "f1_sp": 89.55,
+     "ap_sp": 94.89
+    },
+    "macaroni2": {
+     "auroc_px": 98.56,
+     "f1_px": 21.28,
+     "ap_px": 11.28,
+     "aupro": 89.9,
+     "auroc_sp": 78.87,
+     "f1_sp": 74.26,
+     "ap_sp": 81.06
+    },
+    "pcb1": {
+     "auroc_px": 99.49,
+     "f1_px": 76.32,
+     "ap_px": 83.96,
+     "aupro": 92.99,
+     "auroc_sp": 88.43,
+     "f1_sp": 85.44,
+     "ap_sp": 89.96
+    },
+    "pcb2": {
+     "auroc_px": 97.99,
+     "f1_px": 34.12,
+     "ap_px": 28.42,
+     "aupro": 86.02,
+     "auroc_sp": 95.68,
+     "f1_sp": 92.08,
+     "ap_sp": 96.13
+    },
+    "pcb3": {
+     "auroc_px": 97.75,
+     "f1_px": 48.65,
+     "ap_px": 44.34,
+     "aupro": 89.73,
+     "auroc_sp": 94.46,
+     "f1_sp": 88.04,
+     "ap_sp": 95.1
+    },
+    "pcb4": {
+     "auroc_px": 98.6,
+     "f1_px": 47.69,
+     "ap_px": 44.64,
+     "aupro": 92.27,
+     "auroc_sp": 98.78,
+     "f1_sp": 95.61,
+     "ap_sp": 98.71
+    },
+    "pipe_fryum": {
+     "auroc_px": 99.35,
+     "f1_px": 65.47,
+     "ap_px": 64.1,
+     "aupro": 97.85,
+     "auroc_sp": 99.12,
+     "f1_sp": 97.46,
+     "ap_sp": 99.53
+    }
+   }
+  }
+ }
+}
